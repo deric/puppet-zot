@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+- Add support for Puppet 9 and OpenVox 9: require `puppet >= 8.0 < 10.0.0` or `openvox >= 8.19.0 < 10.0.0`
+- Switch test tooling from `puppetlabs_spec_helper` to `voxpupuli-test`. Unit tests run against the OpenVox 8 and 9 gems (select with `OPENVOX_GEM_VERSION`), acceptance tests against the `openvox8` and `openvox9` collections.
+- Allow `puppetlabs/stdlib` 10.x
+- Allow `puppet/systemd` 9.x, 10.x and 11.x
+- Allow `puppet/archive` 8.x and 9.x
 - Fix `creates` on the zot/zli/zb archives: it pointed at the symlink, so a version bump never downloaded the new binary and the service failed for one run
 
 ## Release 2.2.0 [2025-04-15]

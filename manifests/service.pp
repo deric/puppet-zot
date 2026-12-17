@@ -7,13 +7,13 @@ class zot::service (
     $zot_binary = "${zot::bin_path}/${zot::binary}"
     systemd::unit_file { "${service_name}.service":
       content => epp("${module_name}/zot.service.epp", {
-          'binary'       => $zot_binary,
-          'user'         => $zot::user,
-          'group'        => $zot::group,
-          'config_file'  => $zot::config::path,
-          'limit_nofile' => $zot::limit_nofile,
-          'memory_high'  => $zot::memory_high,
-          'memory_max'   => $zot::memory_max,
+        'binary'       => $zot_binary,
+        'user'         => $zot::user,
+        'group'        => $zot::group,
+        'config_file'  => $zot::config::path,
+        'limit_nofile' => $zot::limit_nofile,
+        'memory_high'  => $zot::memory_high,
+        'memory_max'   => $zot::memory_max,
       }),
       active  => true,
       enable  => $zot::service_enable,

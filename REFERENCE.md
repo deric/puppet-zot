@@ -33,13 +33,13 @@ Manage docker registry replacement (zot)
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 include zot
 ```
 
-##### 
+#####
 
 ```puppet
 # using Puppet code
@@ -90,11 +90,15 @@ Data type: `String`
 
 Version to be fetched from github release page, without `v` prefix (see https://github.com/project-zot/zot/releases)
 
+Default value: `'2.0.0'`
+
 ##### <a name="-zot--binary"></a>`binary`
 
 Data type: `String`
 
 Main executable name, default: `zot`
+
+Default value: `'zot'`
 
 ##### <a name="-zot--bin_path"></a>`bin_path`
 
@@ -102,11 +106,15 @@ Data type: `Stdlib::Unixpath`
 
 Path for installing binaries, default: `/usr/bin`
 
+Default value: `'/usr/bin'`
+
 ##### <a name="-zot--config"></a>`config`
 
 Data type: `Zot::Config`
 
 Main zot configuration, as multi-level hash (see README for more examples)
+
+Default value: `{}`
 
 ##### <a name="-zot--defaults"></a>`defaults`
 
@@ -114,11 +122,15 @@ Data type: `Zot::Config`
 
 Default values that would be overwritten by $config Hash
 
+Default value: `{ 'distSpecVersion' => '1.0.1', 'storage' => { 'dedupe' => true, 'gc' => true, 'gcDelay' => '1h', 'gcInterval' => '6h' }, 'http' => { 'address' => '0.0.0.0', 'port' => 5000, 'realm' => 'zot' }, 'log' => { 'level' => 'info' }, 'extensions' => { 'search' => { 'enable' => true, 'cve' => { 'updateInterval' => '24h' } }, 'scrub' => { 'interval' => '24h' } } }`
+
 ##### <a name="-zot--user"></a>`user`
 
 Data type: `String`
 
 Account running the service, default: `zot`
+
+Default value: `'zot'`
 
 ##### <a name="-zot--group"></a>`group`
 
@@ -126,11 +138,15 @@ Data type: `String`
 
 Group owning service and config files, default: `zot`
 
+Default value: `'zot'`
+
 ##### <a name="-zot--config_dir"></a>`config_dir`
 
 Data type: `Stdlib::Unixpath`
 
 Directory storing zot service configuration, default: `/etc/zot`
+
+Default value: `'/etc/zot'`
 
 ##### <a name="-zot--log_dir"></a>`log_dir`
 
@@ -138,11 +154,15 @@ Data type: `Stdlib::Unixpath`
 
 Directory used for storing log files
 
+Default value: `'/var/log/zot'`
+
 ##### <a name="-zot--data_dir"></a>`data_dir`
 
 Data type: `Stdlib::Unixpath`
 
 Directory used for storing registry data
+
+Default value: `'/var/lib/zot'`
 
 ##### <a name="-zot--manage_service"></a>`manage_service`
 
@@ -150,11 +170,15 @@ Data type: `Boolean`
 
 Whether service should be managed by Puppet, default: `true`
 
+Default value: `true`
+
 ##### <a name="-zot--manage_user"></a>`manage_user`
 
 Data type: `Boolean`
 
 Whether user account should be managed by Puppet, default: `true`
+
+Default value: `true`
 
 ##### <a name="-zot--user_ensure"></a>`user_ensure`
 
@@ -162,11 +186,15 @@ Data type: `String`
 
 `present` or `absent`, default: `present`
 
+Default value: `'present'`
+
 ##### <a name="-zot--manage_config"></a>`manage_config`
 
 Data type: `Boolean`
 
 Whether zot config should be managed by Puppet, default: `true`
+
+Default value: `true`
 
 ##### <a name="-zot--manage_zli"></a>`manage_zli`
 
@@ -174,11 +202,15 @@ Data type: `Boolean`
 
 Whether zli binary should be installed, default: `true`
 
+Default value: `true`
+
 ##### <a name="-zot--manage_zb"></a>`manage_zb`
 
 Data type: `Boolean`
 
 Whether zb binary should be installed, default: `true`
+
+Default value: `true`
 
 ##### <a name="-zot--service_name"></a>`service_name`
 
@@ -186,11 +218,15 @@ Data type: `String`
 
 
 
+Default value: `'zot'`
+
 ##### <a name="-zot--service_ensure"></a>`service_ensure`
 
 Data type: `String`
 
 
+
+Default value: `'running'`
 
 ##### <a name="-zot--service_enable"></a>`service_enable`
 
@@ -198,17 +234,23 @@ Data type: `Boolean`
 
 
 
+Default value: `true`
+
 ##### <a name="-zot--download_mirror"></a>`download_mirror`
 
 Data type: `Stdlib::HTTPUrl`
 
 URI used for downloading zot binaries
 
+Default value: `'https://github.com/project-zot/zot/releases/download'`
+
 ##### <a name="-zot--arch"></a>`arch`
 
 Data type: `Zot::Arch`
 
 Release architecture, eiter `amd64` or `arm64`. Default: `amd64`
+
+Default value: `'amd64'`
 
 ##### <a name="-zot--os"></a>`os`
 
@@ -237,6 +279,8 @@ Default value: `undef`
 Data type: `Integer`
 
 Limit number of opened files for systemd service, default: `500000`
+
+Default value: `500000`
 
 ##### <a name="-zot--memory_high"></a>`memory_high`
 
@@ -284,4 +328,3 @@ Struct[{
 Supported operating system
 
 Alias of `Enum['linux', 'freebsd', 'darwin']`
-

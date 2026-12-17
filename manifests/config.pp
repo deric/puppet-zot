@@ -39,13 +39,13 @@ class zot::config (
 
   if $zot::manage_config {
     $_conf = deep_merge($zot::defaults, {
-        'storage' => {
-          'rootDirectory' => $zot::data_dir,
-        },
-        'log' => {
-          'output' => "${zot::log_dir}/zot.log",
-          'audit' => "${zot::log_dir}/zot-audit.log",
-        }
+      'storage' => {
+        'rootDirectory' => $zot::data_dir,
+      },
+      'log' => {
+        'output' => "${zot::log_dir}/zot.log",
+        'audit' => "${zot::log_dir}/zot-audit.log",
+      }
     })
 
     $config = deep_merge($_conf, $zot::config)
@@ -53,7 +53,7 @@ class zot::config (
     file { $path:
       ensure  => file,
       content => inline_epp('<%= stdlib::to_json_pretty($config) %>', {
-          'config' => $config,
+        'config' => $config,
       }),
       owner   => $user,
       group   => $group,
