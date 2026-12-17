@@ -1,6 +1,6 @@
 {
   "name": "deric-zot",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "author": "Tomas Barton",
   "summary": "zot registry management",
   "license": "Apache-2.0",
@@ -25,35 +25,24 @@
     {
       "operatingsystem": "CentOS",
       "operatingsystemrelease": [
-        "7",
         "8",
-        "9"
+        "9",
+        "10"
       ]
     },
-    {
-      "operatingsystem": "OracleLinux",
-      "operatingsystemrelease": [
-        "7"
-      ]
-    },
-    {
+   {
       "operatingsystem": "RedHat",
       "operatingsystemrelease": [
         "8",
-        "9"
+        "9",
+        "10"
       ]
     },
-    {
-      "operatingsystem": "Scientific",
-      "operatingsystemrelease": [
-        "7"
-      ]
-    },
-    {
+   {
       "operatingsystem": "Debian",
       "operatingsystemrelease": [
-        "11",
-        "12"
+        "12",
+        "13"
       ]
     },
     {

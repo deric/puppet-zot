@@ -2,8 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## Release 3.0.0 [2026-12-17]
 
+- Support Debian 13, drop EOL distributions
 - Add support for Puppet 9 and OpenVox 9: require `puppet >= 8.0 < 10.0.0` or `openvox >= 8.19.0 < 10.0.0`
 - Switch test tooling from `puppetlabs_spec_helper` to `voxpupuli-test`. Unit tests run against the OpenVox 8 and 9 gems (select with `OPENVOX_GEM_VERSION`), acceptance tests against the `openvox8` and `openvox9` collections.
 - Allow `puppetlabs/stdlib` 10.x
