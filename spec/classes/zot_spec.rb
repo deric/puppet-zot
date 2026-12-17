@@ -3,8 +3,7 @@
 require 'spec_helper'
 
 describe 'zot' do
-  _, os_facts = on_supported_os.first
-  let(:facts) { os_facts }
+  let(:facts) { on_supported_os.values.first }
 
   context 'with default parameters' do
     it { is_expected.to compile.with_all_deps }
@@ -19,35 +18,44 @@ describe 'zot' do
         .with(source: 'https://github.com/project-zot/zot/releases/download/v2.0.0/zot-linux-amd64')
         .with(creates: '/usr/bin/zot-2.0.0')
     }
+
     it { is_expected.to contain_file('/usr/bin/zot').with_ensure('link').with(target: '/usr/bin/zot-2.0.0') }
+
     it {
       is_expected.to contain_archive('/usr/bin/zli-2.0.0')
         .with(source: 'https://github.com/project-zot/zot/releases/download/v2.0.0/zli-linux-amd64')
         .with(creates: '/usr/bin/zli-2.0.0')
     }
+
     it { is_expected.to contain_file('/usr/bin/zli').with_ensure('link').with(target: '/usr/bin/zli-2.0.0') }
+
     it {
       is_expected.to contain_archive('/usr/bin/zb-2.0.0')
         .with(source: 'https://github.com/project-zot/zot/releases/download/v2.0.0/zb-linux-amd64')
         .with(creates: '/usr/bin/zb-2.0.0')
     }
+
     it { is_expected.to contain_file('/usr/bin/zb').with_ensure('link').with(target: '/usr/bin/zb-2.0.0') }
     it { is_expected.to contain_file('/etc/zot').with_ensure('directory') }
     it { is_expected.to contain_file('/var/lib/zot').with_ensure('directory') }
     it { is_expected.to contain_file('/var/log/zot').with_ensure('directory') }
+
     it {
       is_expected.to contain_service('zot')
         .with_ensure('running')
         .that_subscribes_to('File[/etc/zot/config.json]')
         .that_subscribes_to('File[/usr/bin/zot]')
     }
+
     it { is_expected.to contain_user('zot').with_ensure('present') }
     it { is_expected.to contain_group('zot').with_ensure('present') }
+
     it {
       is_expected.to contain_file('/etc/zot/config.json').with_ensure('file')
                                                          .with_content(%r{"distSpecVersion":\s+"1.0.1"})
                                                          .with_content(%r{"rootDirectory":\s+"/var/lib/zot"})
     }
+
     it { is_expected.to contain_systemd__unit_file('zot.service').with_ensure('present') }
   end
 
@@ -122,7 +130,9 @@ describe 'zot' do
         .with(source: 'https://github.com/project-zot/zot/releases/download/v1.4.3/zot-linux-arm64')
         .with(creates: '/usr/bin/zot-1.4.3')
     }
+
     it { is_expected.to contain_file('/usr/bin/zot').with_ensure('link').with(target: '/usr/bin/zot-1.4.3') }
+
     it {
       is_expected.to contain_archive('/usr/bin/zli-1.4.3')
         .with(source: 'https://github.com/project-zot/zot/releases/download/v1.4.3/zli-linux-arm64')

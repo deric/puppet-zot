@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper_acceptance'
-require 'pry'
 
 describe 'zot' do
   context 'basic setup' do
@@ -35,7 +34,7 @@ describe 'zot' do
     end
 
     describe command('zot verify /etc/zot/config.json') do
-      its(:stderr) { is_expected.to match(%r{Config file is valid}) }
+      its(:stderr) { is_expected.to include('Config file is valid') }
     end
   end
 end
