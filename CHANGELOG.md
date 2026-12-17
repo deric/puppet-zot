@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- Fix `creates` on the zot/zli/zb archives: it pointed at the symlink, so a version bump never downloaded the new binary and the service failed for one run
+
 ## Release 2.2.0 [2025-04-15]
 
 - Allow `puppet/systemd` 8.x

@@ -13,7 +13,7 @@ class zot::install (
   $zot_binary = "${bin_path}/${zot::binary}"
   # add suffix for specific version
   $_zot = "${zot_binary}-${version}"
-  # archive won't replace binay upon version change
+  # creates must point at the versioned file, not the symlink, so a version bump triggers a download
   archive { $_zot:
     source          => "${zot::download_mirror}/v${version}/zot-${os}-${arch}",
     checksum_verify => false,
@@ -21,7 +21,7 @@ class zot::install (
     extract_path    => $bin_path,
     extract_command => 'chmod +x %s',
     cleanup         => false,
-    creates         => [$zot_binary],
+    creates         => $_zot,
   }
 
   file { $zot_binary:
@@ -40,7 +40,7 @@ class zot::install (
       extract_path    => $bin_path,
       extract_command => 'chmod +x %s',
       cleanup         => false,
-      creates         => [$zli_binary],
+      creates         => $_zli,
     }
 
     file { $zli_binary:
@@ -60,7 +60,7 @@ class zot::install (
       extract_path    => $bin_path,
       extract_command => 'chmod +x %s',
       cleanup         => false,
-      creates         => [$zb_binary],
+      creates         => $_zb,
     }
 
     file { $zb_binary:
